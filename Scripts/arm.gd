@@ -9,15 +9,16 @@ var hoop_pos: Vector2
 var hand_area_pos: Vector2
 var ball_that_is_held = null;
 
-var throw_strength= 15
+var throw_strength= 25
 
 func _ready() -> void:
-	hoop_area = get_tree().get_first_node_in_group("left_hoop")
+	pass
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if hoop_area:
+	if not hoop_area:
+		hoop_area = get_tree().get_first_node_in_group("left_hoop")
+	else: 
 		hoop_pos = hoop_area.global_position
-		print("yes")
 		#print(hoop_pos)
 	#if hand_area:
 		#hand_area_pos = hand_area.global_position
