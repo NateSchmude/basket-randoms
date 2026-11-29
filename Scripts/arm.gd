@@ -3,13 +3,15 @@ extends Node2D
 var target_pos
 var ball_held=false;
 #signal ball_touched(ball_held: bool)
-var hoop_area: Node2D
+var hoop_area: Area2D
 @onready var hand_area: Area2D = $Hand_Area
 var hoop_pos: Vector2
 var hand_area_pos: Vector2
 var ball_that_is_held = null;
 
+
 var throw_strength= 25
+@export var flight_time:= 1.5
 
 func _ready() -> void:
 	pass
@@ -37,9 +39,15 @@ func _process(delta: float) -> void:
 		throw_ball(delta)
 
 func throw_ball(delta: float) -> void:
-	var direction: Vector2 = hand_area.global_position.direction_to(hoop_pos)
-	print(direction) 
-	ball_that_is_held.throw(direction * throw_strength * delta)
+	#var direction: Vector2 = hand_area.global_position.direction_to(hoop_pos)
+	#print(direction) 
+	#ball_that_is_held.throw(direction * throw_strength * delta)
+	var x_f = hoop_pos
+	var g: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector") * ProjectSettings.get_setting("physics/2d/default_gravity") * ball_that_is_held.gravity_scale
+	var x_i: Vector2 = hand_area.global_position
+	var randomness: Vector2 = Vector2(randf_range(-15,15),randf_range(-15,15))
+	var v_i: Vector2 = (x_f - x_i)/flight_time - 0.5 * g * flight_time + randomness
+	ball_that_is_held.throw(v_i * 0.015 * delta)
 	ball_that_is_held=null
 	ball_held = false
 

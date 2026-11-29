@@ -7,12 +7,12 @@
 size = Vector2(20, 199)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jy7nf"]
-size = Vector2(17, 9)
+size = Vector2(21.5, 17.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwosq"]
 
-[node name="Node2D" type="Node2D" unique_id=1507191475 groups=["left_hoop"]]
-position = Vector2(198, 467)
+[node name="Node2D" type="Node2D" unique_id=1507191475]
+position = Vector2(200, 467)
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1797494531]
 collision_layer = 2
@@ -32,15 +32,15 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_j06ej")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="RigidBody2D" unique_id=924694485]
-position = Vector2(17, 62)
+position = Vector2(21, 60)
 shape = SubResource("RectangleShape2D_jy7nf")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="RigidBody2D" unique_id=1283572115]
-position = Vector2(115, 65)
+position = Vector2(117, 67.25)
 shape = SubResource("RectangleShape2D_jy7nf")
 
 [node name="Hoop_Area" type="Area2D" parent="RigidBody2D" unique_id=986380155 groups=["left_hoop"]]
-position = Vector2(37, 36)
+position = Vector2(123, 52)
 gravity_space_override = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/Hoop_Area" unique_id=1585023321 groups=["left_hoop"]]
