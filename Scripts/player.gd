@@ -12,7 +12,7 @@ signal jumpable(can_jump: bool)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	apply_torque_impulse(10000)
+	apply_torque_impulse(100000)
 	
 	
 	#apply_torque_impulse(5000) # Replace with function body.
@@ -43,14 +43,14 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("floor"):
 		if angle>0:
 			if angle<15:
-				apply_torque_impulse(-70000)
+				apply_torque_impulse(-80000)
 			else:
-				apply_torque_impulse(-60000)
+				apply_torque_impulse(-70000)
 		else:
 			if angle>-15:
-				apply_torque_impulse(70000)
+				apply_torque_impulse(80000)
 			else:
-				apply_torque_impulse(60000)
+				apply_torque_impulse(70000)
 		can_jump=true
 		emit_signal("jumpable", true)
 	

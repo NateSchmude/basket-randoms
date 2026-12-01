@@ -2,12 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://bsf5xjrkad4fg" path="res://Media/lefthoopfront.png" id="1_sx3n2"]
 [ext_resource type="Texture2D" uid="uid://cbdyv5y3sqduf" path="res://Media/bball1.png" id="2_58pkt"]
+[ext_resource type="Texture2D" uid="uid://cp71rn5x8nmmb" path="res://Media/lefthoopback.png" id="3_l5t0b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j06ej"]
 size = Vector2(20, 199)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jy7nf"]
-size = Vector2(21.5, 17.5)
+size = Vector2(17.75, 17.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwosq"]
 
@@ -32,15 +33,23 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_j06ej")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="RigidBody2D" unique_id=924694485]
-position = Vector2(21, 60)
+position = Vector2(28, 61)
 shape = SubResource("RectangleShape2D_jy7nf")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="RigidBody2D" unique_id=1283572115]
-position = Vector2(117, 67.25)
+position = Vector2(115, 63)
 shape = SubResource("RectangleShape2D_jy7nf")
 
+[node name="Sprite2D2" type="Sprite2D" parent="RigidBody2D" unique_id=105226416]
+z_index = -1
+texture_filter = 3
+position = Vector2(1.5258789e-05, 0)
+scale = Vector2(5, 5)
+texture = ExtResource("3_l5t0b")
+
 [node name="Hoop_Area" type="Area2D" parent="RigidBody2D" unique_id=986380155 groups=["left_hoop"]]
-position = Vector2(123, 52)
+position = Vector2(77, 74)
+scale = Vector2(0.99999994, 0.99999994)
 gravity_space_override = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/Hoop_Area" unique_id=1585023321 groups=["left_hoop"]]
