@@ -8,11 +8,13 @@ var can_jump = true
 var grounded = false;
 var torque;
 
+@export var player_name: String
+
 signal jumpable(can_jump: bool)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	apply_torque_impulse(10000)
+	apply_torque_impulse(100000)
 	
 	
 	#apply_torque_impulse(5000) # Replace with function body.
@@ -29,7 +31,7 @@ func _physics_process(delta: float) -> void:
 		
 	
 	
-	if Input.is_action_just_pressed("jump") && can_jump==true:
+	if Input.is_action_just_pressed(player_name + "jump") && can_jump==true:
 		apply_impulse(Vector2(800*sin(rotation),-500*cos(rotation)))
 		
 		
@@ -43,14 +45,14 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("floor"):
 		if angle>0:
 			if angle<15:
-				apply_torque_impulse(-70000)
+				apply_torque_impulse(-80000)
 			else:
-				apply_torque_impulse(-60000)
+				apply_torque_impulse(-70000)
 		else:
 			if angle>-15:
-				apply_torque_impulse(70000)
+				apply_torque_impulse(80000)
 			else:
-				apply_torque_impulse(60000)
+				apply_torque_impulse(70000)
 		can_jump=true
 		emit_signal("jumpable", true)
 	
