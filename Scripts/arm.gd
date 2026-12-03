@@ -10,33 +10,33 @@ var hand_area_pos: Vector2
 var ball_that_is_held = null
 var hold_charge = 0
 
-
 var throw_strength= 25
 @export var flight_time:= 1.5
+@export var player_name: String
 
 func _ready() -> void:
 	pass
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if not player_name:
+		player_name = get_parent().player_name
 	if not hoop_area:
 		hoop_area = get_tree().get_first_node_in_group("left_hoop")
 	else: 
 		hoop_pos = hoop_area.global_position
-	
 	if ball_held:
 		ball_that_is_held.global_position=$Hand_Area.global_position
-	if ball_held and Input.is_action_just_released("jump"):
+	if ball_held and Input.is_action_just_released(player_name + "jump"):
 		throw_ball(delta)
 	var arm_idle= -($"..".rotation)
 	var arm_straight=deg_to_rad(180)-($"..".rotation)
-	if Input.is_action_pressed("jump"):
+	if Input.is_action_pressed(player_name + "jump"):
 		target_pos=arm_straight
 		hold_charge = clamp((hold_charge+3.0), 0.0, 100.0)
 	else:
 		target_pos=arm_idle
 		hold_charge = 0;
 	rotation= move_toward(rotation, target_pos,10*delta)
-	print(hold_charge)
 	
 
 func throw_ball(delta: float) -> void:

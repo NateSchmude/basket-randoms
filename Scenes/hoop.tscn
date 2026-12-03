@@ -8,7 +8,7 @@
 size = Vector2(20, 199)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jy7nf"]
-size = Vector2(17.75, 17.5)
+size = Vector2(13.875, 7.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwosq"]
 
@@ -33,11 +33,11 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_j06ej")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="RigidBody2D" unique_id=924694485]
-position = Vector2(28, 61)
+position = Vector2(31, 60)
 shape = SubResource("RectangleShape2D_jy7nf")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="RigidBody2D" unique_id=1283572115]
-position = Vector2(115, 63)
+position = Vector2(116.9375, 61.125)
 shape = SubResource("RectangleShape2D_jy7nf")
 
 [node name="Sprite2D2" type="Sprite2D" parent="RigidBody2D" unique_id=105226416]
